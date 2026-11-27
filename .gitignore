@@ -1,0 +1,24 @@
+# 运行态
+sessions/
+.env
+.env.bak-*
+config.yaml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# 系统 / 编辑器 / 日志
+.DS_Store
+*.log
+.idea/
+.vscode/
+
+# 文档产物的运行态（正文文档入库，截图/预览不入库）
+docs/screenshots/

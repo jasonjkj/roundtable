@@ -1,0 +1,35 @@
+# 检索站点白名单 —— 一行一个域名（精确域名或子域），# 开头为注释
+# 加站点：直接加一行，例如 csdn.net 已收录；删掉某行即不再采信该站
+# 留空（全删完）或把 config.yaml 的 retrieval.search_domains_file 设为 "" = 不限站点
+# 相关度过滤（retrieval.relevance）仍会生效，此名单只决定「允许哪些站」
+
+# --- 代码托管 / 包仓库 ---
+github.com
+githubusercontent.com
+gitee.com
+pypi.org
+npmjs.com
+go.dev
+pkg.go.dev
+
+# --- 官方文档 ---
+docs.python.org
+developer.mozilla.org
+readthedocs.io
+postgresql.org
+redis.io
+kubernetes.io
+docs.docker.com
+nodejs.org
+
+# --- 技术社区 ---
+stackoverflow.com
+cnblogs.com
+juejin.cn
+segmentfault.com
+oschina.net
+csdn.net
+
+# --- 百科 / 参考资料 ---
+wikipedia.org
+baike.baidu.com

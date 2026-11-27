@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# hooks/pre-commit — 提交前调用统一门禁；未全绿则禁止提交。
+#
+# 安装（每台机器一次）：
+#   cp hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+set -euo pipefail
+exec "$(git rev-parse --show-toplevel)/scripts/ops/smoke.sh"

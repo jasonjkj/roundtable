@@ -1,0 +1,78 @@
+# 圆桌引擎示例配置 —— 复制为 config.yaml 后按需填写
+# 模型名/base_url/key 全由使用者控制；key 只走环境变量（见 .env.example）
+# 思考强度（升级项 6，2026-10-02 两档制）：effort 预设，设置时覆盖下方 ★ 字段；不设 = 用原始旋钮值
+#   effort: low   → 收敛 1 轮/人 + 检索 off（外层已预搜：快速给结论）
+#   effort: high  → 收敛 3 轮/人 + 检索 ondemand（深度讨论，成员存疑可有限核验）
+#   选档判据（调用方判断，见 SKILL.md）：目标模糊/多方案强权衡/标准冲突/决策不可逆 → high；
+#   目标清晰/单一动作/快速试错 → low；不确定默认 high（完整决策最稳，乱选也不劣化）
+effort: high
+tiers:                       # 三个语义槽位：自己填各槽模型，槽位不绑定模型强弱
+                             # 槽位 env 未设时自动继承 RT_BASE_URL / RT_API_KEY（单模型无需重复填）
+  discuss:                   # 讨论槽：澄清 / 方案风暴 / 成员池（可放 1~4 个模型轮换）
+    models:
+      - model: ""            # 例: qwen-turbo / gpt-4o-mini
+        base_url_env: RT_BASE_URL_DISCUSS
+        api_key_env: RT_API_KEY_DISCUSS
+  write:                     # 写作槽：上下文整理 / 评审归并 / 抓取摘要
+    models:
+      - model: ""            # 例: deepseek-chat
+        base_url_env: RT_BASE_URL_WRITE
+        api_key_env: RT_API_KEY_WRITE
+  review:                    # 审核槽：收敛评审 / 排序
+    models:
+      - model: ""            # 例: gpt-4o / deepseek-chat
+        base_url_env: RT_BASE_URL_REVIEW
+        api_key_env: RT_API_KEY_REVIEW
+
+stages:                      # 环节 → 槽位
+  context: write
+  clarify: discuss
+  brainstorm: discuss
+  merge: write
+  converge: review
+  rank: review
+
+members:
+  count: 3                   # 成员数 N
+  member_tier: discuss       # 成员取哪个槽的模型池（池上限 4，按序取、不足循环）
+  proposals_min: 2           # 每人方案数下限
+  proposals_max: 3           # 每人方案数上限
+  final_candidates: 3        # 归并后候选数
+  perspectives:              # 成员视角（切入侧重），数量应与 count 一致
+    - 类比迁移
+    - 逆向倒推
+    - 辩证综合
+
+convergence:
+  max_rounds_per_member: 3   # 收敛风暴每人轮数（★ effort 覆盖；硬上限 = 每人轮数 × 成员数）
+  stop_marker: "【已收敛】"
+
+clarify:
+  max_questions: 3           # 澄清默认最多问数
+
+retrieval:
+  policy: ondemand           # ★ effort 覆盖：off/ondemand/aggressive（off=检索未启用回贴）
+  search_engine: bing         # 默认必应（国内可达、稳定，b_algo 解析）；可插拔: bing/baidu/google/duckduckgo/tavily
+                              # 设了 TAVILY_API_KEY 时自动优先 Tavily，免费站只作兜底
+                              # 英文 query 若配成 baidu，引擎自动改走 bing（百度英文召回差）
+  search_engine_fallback: baidu  # 备用引擎（百度偶发反爬，作 fallback）
+  # Tavily（可选，推荐）：key 只走环境变量 TAVILY_API_KEY，不写配置；无 key 自动跳过。
+  # 免费档 basic search 1 credit/次（1000 credits/月）。定向站点用引擎语法即可：
+  #   关键词写成 "site:github.com asyncio taskgroup"，site: 不参与相关性判定。
+  reply_max_results: 5       # 每个关键词最多回贴几条结果（少而精，其余仍留池）
+  search_domains_file: sites.txt  # 站点白名单文件（一行一个域名，# 注释）；扩展直接加行，如 csdn.net
+                                  # 相对路径以 config.yaml 所在目录为基准；设成 "" 则不读文件
+                                  # 文件优先于内联 search_domains；两者都没有 = 不限站点
+  # search_domains: [github.com] # 可选：不用文件时内联（文件存在时以文件为准）
+  fetch_timeout_seconds: 10
+  fetch_max_bytes: 100000
+  domain_whitelist: []       # 空 = 不限域名
+  file_roots: []             # [READFILE] 白名单根目录；空 = 默认当前项目根（cwd，禁止全盘）
+  file_max_bytes: 100000     # 文件读取字节上限
+  fetch_reply_max_chars: 3000     # [FETCH]/[READFILE] 回贴上限（全文存共享资料池，成员只吃瘦身内容）
+  fetch_summarize_min_chars: 3000 # 超过该长度的抓取内容先用写作槽 LLM 压缩成要点再回贴（渐进式披露）
+  materials_pool_max_entries: 20  # 方案风暴注入池摘要的条目上限
+
+sessions:
+  max_retain: 10              # 会话池化：sessions/ 保留最近 N 个会话，超过删最旧（新建会话时滚动清理）
+                              # 可调 5/10/20；done 结果尾部会提示用 bff.py delete --session <id> 手动清理
