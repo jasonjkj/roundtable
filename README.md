@@ -15,6 +15,16 @@
 
 与业内通识一致：单 agent 已够强、任务偏简单/串行时，加多角色往往只加成本。难且真并行、异构信息场景未覆盖，不在本结论内。
 
+**继续跑 DSH 对照（安装三步）：** 完整说明见 `eval/dsh-solo-vs-teams/README.md`。
+
+```bash
+cd eval/dsh-solo-vs-teams/runtime
+npm install --registry=https://registry.npmmirror.com   # 官方源可能缺依赖；需 Node ≥26（adapter 默认 npx node@26）
+export QF_GENERATOR_KEY=...                             # 或 ARK_AGENTPLAN_API_KEY；勿写入 yaml
+cd ../../..                                             # 回到仓库根
+python3 eval/dsh-solo-vs-teams/scripts/run_case.py T01 solo   # 或 T01 teams
+```
+
 ---
 
 ## 一、定位
