@@ -17,7 +17,15 @@ Superpowers 工作流的扩展：brainstorming 给你单 agent 的对话式设�
 圆桌是**子程序调用，不是流程替代**：质证完必须回到 brainstorming 原 Checklist 断点继续（呈现设计 → 用户批准 → 写 spec → writing-plans）。brainstorming 的 HARD-GATE、用户批准门、终态（invoke writing-plans）一概不因圆桌而改变；圆桌结论只是设计的输入，**不能替代用户批准，不触发任何实现动作**。
 </EXTREMELY-IMPORTANT>
 
-入口：`python3 <本技能目录>/bff.py <子命令>`（子命令：start / answer / talk / rerun / status / interrupt / delete；Windows 宿主用 `python` 替代 `python3`）
+**双形态**：整仓克隆进 `skills/roundtable/` 即用（或 `pip install` + `roundtable-bff`）。
+
+```bash
+git clone https://github.com/jasonjkj/roundtable.git skills/roundtable
+python3 skills/roundtable/scripts/enter.py start --topic ... --goal ... --info-pack ...
+# 等价：python3 skills/roundtable/bff.py <子命令>
+```
+
+入口：`scripts/enter.py` 或根目录 `bff.py`（子命令：start / answer / talk / rerun / status / interrupt / delete；Windows 用 `python`）
 
 <HARD-GATE>
 引擎只思考、不搜集。开会前你必须先收集材料（见 Checklist 第 1 步）并喂 `--info-pack`。
