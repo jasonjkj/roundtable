@@ -1,7 +1,9 @@
 # 2026-11-30 对照实测：DSH solo vs Agent Teams
 
 > 目的：在可并行迷你工程题上，看 Teams 相对单 DSH（检索+读写）有没有增益。  
-> 运行态在 `/tmp/dsh_trial_20261130/`（不入库）。
+> 设计：`（设计稿见开发仓 docs/superpowers）`  
+> 计划：`（计划稿见开发仓 docs/superpowers）`  
+> **可复现脚手架（已入库）：** `eval/dsh-solo-vs-teams/`（`adapter.py` + cases + runtime 配置；见该目录 README）。
 
 ## 决定
 

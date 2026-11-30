@@ -11,7 +11,7 @@
 **本仓是实验项目。** 两轮对照实测后的产品结论：
 
 1. **圆桌七环节 vs 单次直答**（2026-11，闭卷 + 三槽同一模型）：胜率 **0/10**，调用/耗时约十余倍 → **作产品无独立价值**（工程保留）。详见 `docs/evaluation-2026-11.md`。
-2. **DSH 单 agent vs Agent Teams**（2026-11-30，迷你工程题）：Teams 能做完且有分工，但墙钟约 **4～14×**、返工未更少，硬门槛 **0/3** → **不跟进 Teams 产品化；单 agent 够用**。详见 `docs/evaluation-2026-11-30-dsh-solo-vs-teams.md`。
+2. **DSH 单 agent vs Agent Teams**（2026-11-30，迷你工程题）：Teams 能做完且有分工，但墙钟约 **4～14×**、返工未更少，硬门槛 **0/3** → **不跟进 Teams 产品化；单 agent 够用**。详见 `docs/evaluation-2026-11-30-dsh-solo-vs-teams.md`。继续实验：`eval/dsh-solo-vs-teams/`（`adapter.py`）。
 
 与业内通识一致：单 agent 已够强、任务偏简单/串行时，加多角色往往只加成本。难且真并行、异构信息场景未覆盖，不在本结论内。
 
@@ -619,6 +619,7 @@ macOS / Linux / Windows 全平台支持，代码内已处理的差异（用户�
 | `docs/pitfalls.md` | 踩坑记录（append-only） |
 | `docs/evaluation-2026-11.md` | 圆桌 vs 单次直答对照实测 |
 | `docs/evaluation-2026-11-30-dsh-solo-vs-teams.md` | DSH solo vs Teams 对照实测 |
+| `eval/dsh-solo-vs-teams/` | 继续实验：DSH 适配器 + 冻结题 + runtime 配置 |
 
 ### 致谢与许可
 

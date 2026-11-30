@@ -1,0 +1,21 @@
+# pi-ai adapter -> Volcengine Ark coding plan (ark-code-latest).
+# API key via env only (QF_GENERATOR_KEY / ARK_AGENTPLAN_API_KEY); never in this file.
+- id: llm-pi-ai
+  config:
+    providers:
+      ark:
+        apiKeyEnv: QF_GENERATOR_KEY
+        api: openai-completions
+        baseURL: https://ark.cn-beijing.volces.com/api/plan/v3
+        transport: sse
+        timeoutMs: 180000
+        streamIdleTimeoutMs: 180000
+        models:
+          - id: ark-code-latest
+            contextWindow: 131072
+            maxTokens: 8192
+
+- id: agent-default-model
+  config:
+    provider: ark
+    model: ark-code-latest

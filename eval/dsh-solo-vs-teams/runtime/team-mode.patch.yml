@@ -1,0 +1,4 @@
+# Agent Teams: default on for new root sessions (headless probe / trial).
+- id: agent-team
+  config:
+    defaultEnabled: true
