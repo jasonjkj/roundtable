@@ -553,7 +553,7 @@ RT_HOME=/tmp/rt_smoke python3 scripts/mcp_smoke.py   # 期望：末行 "MCP SMOK
   `test_minutes` / `test_anonymous` / `test_prompts` / `test_retrieval` / `test_stages` /
   `test_bff` / `test_e2e` / `test_mcp_progress`。
 
-本项目做过一次与单次直答的对照实测（10 题，2026-11），结果见 `docs/实测-2026-11.md`。
+对照实测见文首「实验结论」与 `docs/evaluation-2026-11.md`、`docs/evaluation-2026-11-30-dsh-solo-vs-teams.md`。
 
 ---
 
