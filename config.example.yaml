@@ -1,10 +1,12 @@
-# 圆桌引擎示例配置 —— 复制为 config.yaml 后按需填写
+# 圆桌引擎示例配置 —— 复制为 config.yaml 后按需填写（本文件不当运行时自动基座）。
+# 分层（低→高，深合并；list 整段替换）：
+#   config.yaml（或 .env 简单模式）
+#   → config.local.yaml
+#   → config.override.yaml（只写要改的键，gitignore）
 # 模型名/base_url/key 全由使用者控制；key 只走环境变量（见 .env.example）
-# 思考强度（升级项 6，2026-10-02 两档制）：effort 预设，设置时覆盖下方 ★ 字段；不设 = 用原始旋钮值
-#   effort: low   → 收敛 1 轮/人 + 检索 off（外层已预搜：快速给结论）
-#   effort: high  → 收敛 3 轮/人 + 检索 ondemand（深度讨论，成员存疑可有限核验）
-#   选档判据（调用方判断，见 SKILL.md）：目标模糊/多方案强权衡/标准冲突/决策不可逆 → high；
-#   目标清晰/单一动作/快速试错 → low；不确定默认 high（完整决策最稳，乱选也不劣化）
+# 思考强度：effort 预设，设置时覆盖下方旋钮；不设 = 用原始旋钮值
+#   effort: low   → 收敛 1 轮/人 + 检索 off
+#   effort: high  → 收敛 3 轮/人 + 检索 ondemand
 effort: high
 tiers:                       # 三个语义槽位：自己填各槽模型，槽位不绑定模型强弱
                              # 槽位 env 未设时自动继承 RT_BASE_URL / RT_API_KEY（单模型无需重复填）

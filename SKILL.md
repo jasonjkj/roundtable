@@ -56,6 +56,6 @@ python3 skills/roundtable/scripts/enter.py start --topic ... --goal ... --info-p
 
 任何能跑 `python3` + 读文本的 agent 宿主均可用（macOS / Linux / Windows 全平台；Windows 上命令名是 `python`）。技能自动发现依赖宿主的技能机制（Claude Code 的 Skill 工具、AGENTS.md/规则注入、`skills.external_dirs` 挂载等）；宿主无技能机制时，把本文件路径写进宿主的项目指令即可。
 
-配置根：默认取本技能目录；作为 pip 包安装时（`roundtable-bff` 入口）用 `RT_HOME` 指向存放 `.env`/`config.yaml`/`sessions/` 的数据目录。
+配置根：`enter.py` 默认 `RT_HOME`=本技能目录；pip 安装时用 `RT_HOME` 指数据目录（`.env` / `config.yaml` / `sessions/`）。
 
-配置：复制 `.env.example` 为 `.env` 填 3 个变量（RT_BASE_URL / RT_API_KEY / RT_MODEL）即可跑；想给「讨论/审核/写作」三个槽位配不同模型，再复制 `config.example.yaml` 为 `config.yaml` 填各槽模型。详见 `README.md`。
+配置：复制 `.env.example` → `.env` 填 `RT_BASE_URL` / `RT_API_KEY` / `RT_MODEL` 即可跑；分槽模型再复制 `config.example.yaml` → `config.yaml`。本地差异用 `config.override.yaml`（深合并，gitignore）。详见 `README.md`。

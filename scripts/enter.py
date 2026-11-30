@@ -8,11 +8,15 @@
 from __future__ import annotations
 
 import importlib.util
+import os
 import sys
 from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parents[1]
 _BFF = _ROOT / "bff.py"
+
+# 克隆即用：未设 RT_HOME 时以本仓为配置/会话根
+os.environ.setdefault("RT_HOME", str(_ROOT))
 
 
 def main(argv=None) -> int:

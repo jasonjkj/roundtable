@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "roundtable"
-version = "0.3.5"
+version = "0.3.6"
 description = "多 agent 对抗性 review 引擎：澄清→方案风暴→评审归并→收敛→排序→纪要，只讨论不执行"
 readme = "README.md"
 license = { text = "MIT" }

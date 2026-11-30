@@ -3,6 +3,11 @@ sessions/
 .env
 .env.bak-*
 config.yaml
+config.yml
+config.local.yaml
+config.local.yml
+config.override.yaml
+config.override.yml
 
 # Python
 __pycache__/

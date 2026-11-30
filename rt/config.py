@@ -103,12 +103,58 @@ def load_sites_file(path: str) -> list[str]:
     return sites
 
 
+def deep_merge(base: dict, overlay: dict) -> dict:
+    """dict 深合并；list / 标量由 overlay 整段替换。"""
+    out = dict(base or {})
+    for key, val in (overlay or {}).items():
+        if key in out and isinstance(out[key], dict) and isinstance(val, dict):
+            out[key] = deep_merge(out[key], val)
+        else:
+            out[key] = val
+    return out
+
+
+def _read_yaml(path: str) -> dict:
+    if not path or not os.path.isfile(path):
+        return {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = yaml.safe_load(f) or {}
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _overlay_paths(config_path: str) -> list[str]:
+    """与主配置同目录的 local / override（example 含空 model 占位，不当运行时基座）。"""
+    base = os.path.dirname(os.path.abspath(config_path))
+    return [
+        os.path.join(base, "config.local.yaml"),
+        os.path.join(base, "config.local.yml"),
+        os.path.join(base, "config.override.yaml"),
+        os.path.join(base, "config.override.yml"),
+    ]
+
+
 def load_config(path: str) -> dict:
+    """加载主配置并叠 local/override。
+
+    path 存在 → 读文件；否则 → .env 简单模式。
+    同目录 config.local.yaml / config.override.yaml 深合并盖上（只写差异即可）。
+    config.example.yaml **不**自动加载（内含空 model 占位，复制后用）。
+    """
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             cfg = yaml.safe_load(f) or {}
+        if not isinstance(cfg, dict):
+            cfg = {}
+        for overlay in _overlay_paths(path):
+            cfg = deep_merge(cfg, _read_yaml(overlay))
     else:
         cfg = _default_config_from_env()
+        # 无主文件时仍允许 RT_HOME 下的 override 盖简单模式
+        for overlay in _overlay_paths(path):
+            cfg = deep_merge(cfg, _read_yaml(overlay))
     ret = cfg.setdefault("retrieval", {})
     ret.setdefault("search_domains_file", "sites.txt")
     fname = ret.get("search_domains_file") or ""

@@ -252,3 +252,17 @@ def test_load_config_env_only_incomplete_raises(tmp_path, monkeypatch):
         monkeypatch.delenv(v, raising=False)
     with pytest.raises(C.ConfigError, match="RT_BASE_URL"):
         C.load_config(str(tmp_path / "nonexistent.yaml"))
+
+
+def test_override_yaml_deep_merge(cfg, tmp_path):
+    """config.override.yaml 只改差异；未写键保留主配置。"""
+    import yaml
+    p = tmp_path / "config.yaml"
+    p.write_text(yaml.safe_dump(cfg), encoding="utf-8")
+    (tmp_path / "config.override.yaml").write_text(
+        "effort: low\nmembers:\n  count: 2\n", encoding="utf-8")
+    loaded = C.load_config(str(p))
+    assert loaded["effort"] == "low"
+    assert loaded["members"]["count"] == 2
+    assert loaded["members"]["perspectives"]  # 未覆盖键保留
+    assert loaded["convergence"]["max_rounds_per_member"] == 1  # effort=low 预设
